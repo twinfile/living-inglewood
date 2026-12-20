@@ -74,6 +74,8 @@ export interface City {
     standing?: string;
     /** the local name of the bike share, and of any layer in the Layers panel by its id */
     bikeshare?: string; layers?: Record<string, string>;
+    /** whether a layer starts on, by its id. A visitor's saved choice still wins. */
+    layerOn?: Record<string, boolean>;
     /** short paragraphs for About, on what else this city has to find */
     more?: string[];
   };
@@ -91,6 +93,13 @@ export interface City {
   newsletter?: { action: string; label: string; tag?: string; note?: string; credit?: [string, string] };
   /** false takes away the engine's own credit: "Part of Living World" under the title and in About, and "Built on Living Boston" in About */
   credit?: boolean;
+  /** public feeds the engine reads through @twinfile/feeds */
+  feeds?: {
+    weather?: { station?: string };
+    alerts?: { zones?: string[]; officeUrl?: string };
+    space?: { auroraKp?: number };
+    holidays?: { country?: string; counties?: string[] };
+  };
 }
 
 /** The engine's own credit, which every city shows in About unless its file says `"credit": false`. */
