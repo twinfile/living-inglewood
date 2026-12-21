@@ -1,3 +1,4 @@
+import { fill, SOURCES } from '@twinfile/feeds';
 import { defineAdapter, localTime } from '../../../../server/src/core/adapter.ts';
 import type { CityEvent } from '../../../../shared/model.ts';
 
@@ -17,7 +18,7 @@ export default defineAdapter({
       title: now >= OPEN && now <= START + 6 * 3600e3 ? 'Game day at SoFi Stadium' : 'SoFi Stadium hosts the league championship on 14 February 2027',
       detail: 'Kickoff is listed for 3:30 PM Pacific. This is a scheduled public event, not a live score feed.',
       ...AT, place: 'SoFi Stadium', t: now, start: OPEN, end: START + 6 * 3600e3,
-      severity: 0, basis: 'scheduled', url: 'https://www.sofistadium.com/events/detail/super-bowl-lxi',
+      severity: 0, basis: 'scheduled', url: fill(SOURCES.sofi.event, { id: 'super-bowl-lxi' }, false),
       expires: START + 8 * 3600e3, props: { venue: 'sofi' },
     };
     ctx.setEvents([ev]);

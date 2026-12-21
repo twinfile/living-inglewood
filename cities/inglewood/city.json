@@ -26,18 +26,23 @@
     ]
   },
   "feeds": {
-    "weather": { "station": "KLAX" },
-    "alerts": { "zones": ["CAZ368", "CAZ366", "CAC037"], "officeUrl": "https://www.weather.gov/lox/" },
+    "weather": {
+      "station": "KLAX",
+      "climateStation": "KLAX",
+      "climateLabel": "LAX",
+      "normalsStation": "LAXthr 9",
+      "normalsLabel": "LAX (NWS climate record)",
+      "recordsFromYear": 1890,
+      "airnow": { "state": "CA", "areas": ["SW Coastal LA", "South Coastal LA", "S Central LA CO"] },
+      "airSource": "EPA AirNow (Los Angeles coastal areas), with CAMS model concentrations via Open-Meteo",
+      "radar": { "west": -118.80, "south": 33.60, "east": -117.95, "north": 34.25 }
+    },
+    "alerts": { "zones": ["CAZ368", "CAZ366", "CAC037"], "office": "lox", "stormOffices": ["LOX"] },
     "space": { "auroraKp": 7 },
     "holidays": { "country": "US", "counties": ["US-CA"] }
   },
   "transit": [
-    {
-      "id": "culvercity",
-      "name": "Culver CityBus",
-      "vehicles": "https://nextccbus.org/gtfsrt/vehicles",
-      "gtfs": "https://web.culvercity.org/gtfs/gtfsexport.zip"
-    }
+    { "id": "culvercity", "name": "Culver CityBus" }
   ],
   "units": "us",
   "seasons": "evergreen",

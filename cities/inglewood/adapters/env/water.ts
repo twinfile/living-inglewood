@@ -1,4 +1,4 @@
-import { tide as fetchTide, waterGauges } from '@twinfile/feeds';
+import { fill, SOURCES, tide as fetchTide, waterGauges } from '@twinfile/feeds';
 import { defineAdapter } from '../../../../server/src/core/adapter.ts';
 import { BOUNDS, type Entity } from '../../../../shared/model.ts';
 import { readings } from '../../../../server/src/adapters/env/_readings.ts';
@@ -15,7 +15,7 @@ const tide = defineAdapter({
     ctx.env('tide', { levelMsl: +rec.levelMsl.toFixed(2), trend: rec.trend, rateMPerH: +rec.rateMPerH.toFixed(2), datum: 'MSL', station: `NOAA ${STATION} Santa Monica` }, rec.t);
     ctx.setEntities([{
       id: `tide-santa-monica:${STATION}`, kind: 'gauge', source: 'tide-santa-monica', basis: 'observed', label: 'Santa Monica tide gauge', ...AT, t: rec.t,
-      props: { readings: readings([['Water level', rec.levelMsl, 'm above mean sea level'], ['Change', rec.rateMPerH, 'm an hour']]), status: rec.trend, url: `https://tidesandcurrents.noaa.gov/stationhome.html?id=${STATION}` },
+      props: { readings: readings([['Water level', rec.levelMsl, 'm above mean sea level'], ['Change', rec.rateMPerH, 'm an hour']]), status: rec.trend, url: fill(SOURCES.coops.stationPage, { station: STATION }, false) },
     }]);
   },
 });
@@ -30,7 +30,7 @@ const usgs = defineAdapter({
       id: row.id, kind: 'gauge', source: 'usgs-water', basis: 'observed',
       label: row.name ? title(row.name) : 'USGS ' + row.id.replace('usgs-water:USGS-', ''),
       lat: row.lat, lon: row.lon, t: row.t,
-      props: { readings: readings(row.readings.map((x) => [x.param, x.value, x.unit])), status: row.siteType, url: `https://waterdata.usgs.gov/monitoring-location/${row.id.replace('usgs-water:', '')}/` },
+      props: { readings: readings(row.readings.map((x) => [x.param, x.value, x.unit])), status: row.siteType, url: fill(SOURCES.usgsWater.sitePage, { site: row.id.replace('usgs-water:', '') }, false) },
     }));
     ctx.setEntities(out);
   },
