@@ -1,0 +1,14 @@
+{
+  "osm": "https://download.geofabrik.de/north-america/us/california/socal/socal-latest.osm.pbf",
+  "gtfs": [
+    "https://gitlab.com/LACMTA/gtfs_bus/-/raw/master/gtfs_bus.zip",
+    "https://gitlab.com/LACMTA/gtfs_rail/-/raw/master/gtfs_rail.zip",
+    "https://web.culvercity.org/gtfs/gtfsexport.zip"
+  ],
+  "landmarks": [
+    ["SoFi Stadium|Hollywood Park", "modern", "#c8c2b4"],
+    ["Intuit Dome", "modern", "#1d1d1d"],
+    ["Forum|Kia Forum", "civic", "#d8c7a1"],
+    ["Theme Building|LAX Theme", "modern", "#f2f2f0"]
+  ]
+}
