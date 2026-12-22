@@ -16,7 +16,7 @@ describe('feeds', () => {
   it('does not load Boston or Chattanooga feed ids', async () => {
     const ids = (await loadAdapters()).map((a) => a.id);
     expect(ids.filter((id) => /boston|mbta|bluebikes|logan|kbos|carta|chattanooga/i.test(id))).toEqual([]);
-    expect(ids).toEqual(expect.arrayContaining(['transit-culvercity', 'metro-bus', 'metro-rail', 'weather-now', 'weather-forecast', 'air-quality', 'radar', 'nws-alerts', 'tide-santa-monica', 'usgs-water', 'metro-bikes', 'caltrans-lcs', 'safecast', 'firms-fires', 'space-weather', 'us-holidays', 'venues', 'super-bowl']));
+    expect(ids).toEqual(expect.arrayContaining(['transit-culvercity', 'metro-bus', 'metro-rail', 'weather-now', 'weather-forecast', 'air-quality', 'radar', 'nws-alerts', 'tide-santa-monica', 'usgs-water', 'metro-bikes', 'caltrans-lcs', 'safecast', 'safecast-air', 'firms-fires', 'space-weather', 'us-holidays', 'venues', 'super-bowl']));
   });
   it('keeps Metro realtime waiting for a Swiftly key', async () => {
     const ad = await loadAdapters(), reg = loadRegistry();
