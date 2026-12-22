@@ -39,7 +39,11 @@
     },
     "alerts": { "zones": ["CAZ368", "CAZ366", "CAC037"], "office": "lox", "stormOffices": ["LOX"] },
     "space": { "auroraKp": 7 },
-    "holidays": { "country": "US", "counties": ["US-CA"] }
+    "holidays": { "country": "US", "counties": ["US-CA"] },
+    "internet": {
+      "ioda": { "entityType": "country", "entityCode": "US", "name": "United States" },
+      "cloudflare": { "location": "US", "match": "Inglewood|Los Angeles|LAX|Hollywood Park" }
+    }
   },
   "transit": [
     { "id": "culvercity", "name": "Culver CityBus" }
