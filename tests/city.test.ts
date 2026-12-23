@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import * as THREE from 'three';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { ADAPTER_DIRS, loadAdapters, loadRegistry, REGISTRY_DIRS, ROOT, tilesCity, tilesDir } from '../server/src/core/load.ts';
@@ -8,7 +9,8 @@ import { CENTER } from '../shared/model.ts';
 import { check, CITY, ENGINE } from '../shared/city.ts';
 import { phenology, sunMoon } from '../web/src/engine/sky.ts';
 import { toLat, toLon, toX, toZ } from '../shared/geo.ts';
-import { Path, aircraftModel, skyY } from '../web/src/live/fleet.ts';
+import { Path, aircraftModel, skyY, vesselModel, vesselScale } from '../web/src/live/fleet.ts';
+import { Batch, MODELS } from '../web/src/live/models.ts';
 import { decodeHeight, decodeTile } from '../web/src/engine/codec.ts';
 import { LAYERS, layerOfEvent } from '../web/src/live/layers.ts';
 
@@ -47,6 +49,17 @@ describe('files', () => {
   it('has a valid city file for every city in the repository', () => {
     const bad: string[] = [];
     for (const id of readdirSync(join(ROOT, 'cities'))) { const f = join(ROOT, 'cities', id, 'city.json'); if (!existsSync(f)) continue; try { check(JSON.parse(readFileSync(f, 'utf8')), id); } catch (e) { bad.push((e as Error).message); } }
+    expect(bad).toEqual([]);
+  });
+  it('keeps landmark tints as shader codes, not colours', () => {
+    const styles = new Set(['wood', 'brick', 'brownstone', 'stone', 'concrete', 'glass', 'industrial', 'civic', 'structure', 'modern']);
+    const bad: string[] = [];
+    for (const id of readdirSync(join(ROOT, 'cities'))) {
+      const f = join(ROOT, 'cities', id, 'bake.json'); if (!existsSync(f)) continue;
+      for (const [i, row] of (JSON.parse(readFileSync(f, 'utf8')).landmarks ?? []).entries()) {
+        if (!Array.isArray(row) || row.length !== 3 || typeof row[0] !== 'string' || !styles.has(row[1]) || !Number.isInteger(row[2]) || row[2] < 0 || row[2] > 9) bad.push(`cities/${id}/bake.json landmarks[${i}]`);
+      }
+    }
     expect(bad).toEqual([]);
   });
   const cities = () => readdirSync(join(ROOT, 'cities')).filter((id) => existsSync(join(ROOT, 'cities', id, 'city.json'))).map((id) => JSON.parse(readFileSync(join(ROOT, 'cities', id, 'city.json'), 'utf8')));
@@ -104,7 +117,26 @@ describe('geometry', () => {
   it('round-trips coordinates', () => { const lon = CENTER.lon + 0.0553, lat = CENTER.lat + 0.0089; expect(toLon(toX(lon))).toBeCloseTo(lon, 9); expect(toLat(toZ(lat))).toBeCloseTo(lat, 9); expect(toX(CENTER.lon)).toBe(0); });
   it('projects onto a path and back', () => { const p = new Path(Float32Array.from([0, 0, 5, 0, 100, 0, 5, 1, 100, 100, 9, 0])); expect(p.len).toBe(200); const [s, d] = p.project(50, 4); expect(s).toBeCloseTo(50); expect(d).toBeCloseTo(4); const o = p.at(150, { x: 0, y: 0, z: 0, tx: 0, tz: 0, u: 0 }); expect([o.x, o.z, o.y]).toEqual([100, 50, 7]); });
   it('picks plausible aircraft', () => { expect(aircraftModel('B789')).toBe('wide'); expect(aircraftModel('A321')).toBe('narrow'); expect(aircraftModel('E75L')).toBe('regional'); expect(aircraftModel('', 'A7')).toBe('heli'); expect(skyY(200)).toBe(200); expect(skyY(10000)).toBeLessThan(2500); });
+  it('scales a long vessel to its length and beam without stretching height to match', () => { const s = vesselScale('boat', 76, 13); expect(s.z).toBeCloseTo(76 / 20); expect(s.x).toBeLessThan(s.z); expect(s.y).toBeLessThan(s.z); expect(vesselScale('boat', 20).y).toBeCloseTo(1); expect(vesselScale('sail', 14).y).toBeCloseTo(1); expect(vesselScale('boat', 76, 34).x).toBeCloseTo(vesselScale('boat', 76).x); expect(vesselModel('other', 162)).toBe('container'); expect(vesselModel('pleasure', 100)).toBe('boat'); });
+  it('drops the previous shadow caster when a vehicle batch grows', () => { const casters: THREE.Object3D[] = []; const b = new Batch(MODELS.boat.geo, false, new THREE.Group(), (o) => casters.push(o), (o) => { const i = casters.indexOf(o); if (i >= 0) casters.splice(i, 1); }); const m = new THREE.Matrix4(), c = new THREE.Color('#fff'); for (let i = 0; i < 33; i++) b.add(m, c, 0, 0); expect(casters).toEqual([b.mesh]); });
   it('gives every switchable event a layer', () => { expect(layerOfEvent({ kind: 'sports', source: 'x' } as any)?.id).toBe('sports'); expect(new Set(LAYERS.map((l) => l.id)).size).toBe(LAYERS.length); });
+});
+
+describe('city frame', () => {
+  it.skipIf(CITY.id !== 'inglewood')('covers SoFi, LAX and Dockweiler Beach on the Pacific', () => {
+    const { south, west, north, east } = CITY.bounds;
+    const inside = (lat: number, lon: number) => lat >= south && lat <= north && lon >= west && lon <= east;
+    expect(inside(33.95345, -118.33899)).toBe(true);
+    expect(inside(33.94217, -118.42136)).toBe(true);
+    expect(inside(33.93926, -118.4564)).toBe(true);
+    expect(inside(34.007, -118.399)).toBe(true);
+    expect(inside(34.004, -118.399)).toBe(true);
+    expect(inside(33.9285, -118.275)).toBe(true);
+    expect(inside(33.9312, -118.4389)).toBe(true);
+    expect(inside(34.03543, -118.43414)).toBe(true);
+    expect(inside(33.8885, -118.2373)).toBe(true);
+    expect(inside(34.0234, -118.4449)).toBe(true);
+  });
 });
 
 const city = tilesDir();
@@ -113,6 +145,15 @@ describe.skipIf(!existsSync(city + '/meta.json') || tilesCity() !== CITY.id)('ba
   const meta = existsSync(city + '/meta.json') ? JSON.parse(readFileSync(city + '/meta.json', 'utf8')) : null;
   it('lists only tiles that exist', () => { for (const k of ['g', 'b', 'm', 't', 'f', 'l']) { const have = new Set(readdirSync(`${city}/${k}`)); expect(meta.tiles[k].filter(([x, y]: number[]) => !have.has(`${x}_${y}.bin.gz`))).toEqual([]); } });
   it('decodes tiles into geometry inside their own bounds', () => { const z = gunzipSync(readFileSync(city + '/b/0_0.bin.gz')), { s } = decodeTile(z.buffer.slice(z.byteOffset, z.byteOffset + z.byteLength) as ArrayBuffer); let far = 0; for (let i = 0; i < s.p.length; i += 4) far = Math.max(far, Math.abs(s.p[i] / 16)); expect(far).toBeGreaterThan(450); expect(far).toBeLessThan(1200); expect(Math.max(...Array.from(s.i.subarray(0, 3000) as Uint16Array))).toBeLessThan(s.p.length / 4); });
+  it.skipIf(CITY.id !== 'inglewood')('bakes buildings on the stadium tiles', () => {
+    const have = new Set(meta.tiles.b.map(([x, y]: number[]) => `${x}_${y}`));
+    expect(['0_-1', '-1_-2', '-1_0', '-1_-1', '-6_-2'].filter((k) => !have.has(k))).toEqual([]);
+    const names = (tile: string) => { const z = gunzipSync(readFileSync(`${city}/b/${tile}.bin.gz`)); return decodeTile(z.buffer.slice(z.byteOffset, z.byteOffset + z.byteLength) as ArrayBuffer).head.names as string[]; };
+    expect(names('0_-1')).toEqual(expect.arrayContaining(['SoFi Stadium']));
+    expect(names('-1_-2')).toEqual(expect.arrayContaining(['Intuit Dome']));
+    expect(names('-1_0')).toEqual(expect.arrayContaining(['Kia Forum']));
+    expect(names('-6_-2')).toEqual(expect.arrayContaining(['Theme Building']));
+  });
 });
 
 describe('renderer portability', () => {

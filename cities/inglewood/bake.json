@@ -6,9 +6,25 @@
     "https://web.culvercity.org/gtfs/gtfsexport.zip"
   ],
   "landmarks": [
-    ["SoFi Stadium|Hollywood Park", "modern", "#c8c2b4"],
-    ["Intuit Dome", "modern", "#1d1d1d"],
-    ["Forum|Kia Forum", "civic", "#d8c7a1"],
-    ["Theme Building|LAX Theme", "modern", "#f2f2f0"]
+    [
+      "^SoFi Stadium$",
+      "modern",
+      9
+    ],
+    [
+      "^Intuit Dome$",
+      "modern",
+      0
+    ],
+    [
+      "^Kia Forum$",
+      "civic",
+      0
+    ],
+    [
+      "Theme Building|LAX Theme",
+      "modern",
+      9
+    ]
   ]
 }

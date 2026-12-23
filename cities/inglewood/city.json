@@ -6,10 +6,27 @@
   "region": "Inglewood, Hollywood Park and LAX",
   "description": "A miniature Inglewood that runs on the real city's live data, from SoFi Stadium to the Pacific.",
   "tz": "America/Los_Angeles",
-  "center": { "lat": 33.9535, "lon": -118.3392 },
-  "bounds": { "south": 33.89, "west": -118.51, "north": 34.02, "east": -118.28 },
-  "sea": [33.90, -118.50, 34.02, -118.40],
-  "air": { "lat": 33.94, "lon": -118.41, "nm": 40 },
+  "center": {
+    "lat": 33.9535,
+    "lon": -118.3392
+  },
+  "bounds": {
+    "south": 33.87,
+    "west": -118.51,
+    "north": 34.04,
+    "east": -118.235
+  },
+  "sea": [
+    33.9,
+    -118.5,
+    34.02,
+    -118.4
+  ],
+  "air": {
+    "lat": 33.94,
+    "lon": -118.41,
+    "nm": 40
+  },
   "airport": {
     "icao": "KLAX",
     "iata": "LAX",
@@ -19,10 +36,38 @@
     "groundM": 39,
     "geoidM": -35.95,
     "runways": [
-      ["06L", 33.949119, -118.431187, "24R", 33.952112, -118.401954],
-      ["06R", 33.94682, -118.434693, "24L", 33.95047, -118.399063],
-      ["07L", 33.935556, -118.422089, "25R", 33.939881, -118.379794],
-      ["07R", 33.933659, -118.419074, "25L", 33.937371, -118.3827]
+      [
+        "06L",
+        33.949119,
+        -118.431187,
+        "24R",
+        33.952112,
+        -118.401954
+      ],
+      [
+        "06R",
+        33.94682,
+        -118.434693,
+        "24L",
+        33.95047,
+        -118.399063
+      ],
+      [
+        "07L",
+        33.935556,
+        -118.422089,
+        "25R",
+        33.939881,
+        -118.379794
+      ],
+      [
+        "07R",
+        33.933659,
+        -118.419074,
+        "25L",
+        33.937371,
+        -118.3827
+      ]
     ]
   },
   "feeds": {
@@ -33,47 +78,191 @@
       "normalsStation": "LAXthr 9",
       "normalsLabel": "LAX (NWS climate record)",
       "recordsFromYear": 1890,
-      "airnow": { "state": "CA", "areas": ["SW Coastal LA", "South Coastal LA", "S Central LA CO"] },
+      "airnow": {
+        "state": "CA",
+        "areas": [
+          "SW Coastal LA",
+          "South Coastal LA",
+          "S Central LA CO"
+        ]
+      },
       "airSource": "EPA AirNow (Los Angeles coastal areas), with CAMS model concentrations via Open-Meteo",
-      "radar": { "west": -118.80, "south": 33.60, "east": -117.95, "north": 34.25 }
+      "radar": {
+        "south": 33.6,
+        "west": -118.8,
+        "north": 34.25,
+        "east": -117.95
+      }
     },
-    "alerts": { "zones": ["CAZ368", "CAZ366", "CAC037"], "office": "lox", "stormOffices": ["LOX"] },
-    "space": { "auroraKp": 7 },
-    "holidays": { "country": "US", "counties": ["US-CA"] },
+    "alerts": {
+      "zones": [
+        "CAZ368",
+        "CAZ366",
+        "CAC037"
+      ],
+      "office": "lox",
+      "stormOffices": [
+        "LOX"
+      ]
+    },
+    "space": {
+      "auroraKp": 7
+    },
+    "holidays": {
+      "country": "US",
+      "counties": [
+        "US-CA"
+      ]
+    },
     "internet": {
-      "ioda": { "entityType": "country", "entityCode": "US", "name": "United States" },
-      "cloudflare": { "location": "US", "match": "Inglewood|Los Angeles|LAX|Hollywood Park" }
+      "ioda": {
+        "entityType": "country",
+        "entityCode": "US",
+        "name": "United States"
+      },
+      "cloudflare": {
+        "location": "US",
+        "match": "Inglewood|Los Angeles|LAX|Hollywood Park"
+      }
     }
   },
   "transit": [
-    { "id": "culvercity", "name": "Culver CityBus" }
+    {
+      "id": "culvercity",
+      "name": "Culver CityBus"
+    }
   ],
   "units": "us",
   "seasons": "evergreen",
   "view": {
-    "open": { "x": 20, "z": 80, "dist": 4800, "az": 18, "tilt": 30 },
-    "openPhone": { "x": 20, "z": 120, "dist": 6400, "az": 18, "tilt": 34 }
+    "open": {
+      "x": 20,
+      "z": 80,
+      "dist": 4800,
+      "az": 18,
+      "tilt": 30
+    },
+    "openPhone": {
+      "x": 20,
+      "z": 120,
+      "dist": 6400,
+      "az": 18,
+      "tilt": 34
+    }
   },
   "places": [
-    ["SoFi Stadium", { "x": 19, "z": 6, "dist": 2200, "az": 20, "tilt": 32 }],
-    ["Whole city", { "x": -1800, "z": 200, "dist": 22000, "az": 8, "tilt": 48 }],
-    ["Hollywood Park", { "x": 65, "z": 277, "dist": 2400, "az": 10, "tilt": 30 }],
-    ["Intuit Dome", { "x": -333, "z": 976, "dist": 1800, "az": 30, "tilt": 28 }],
-    ["Kia Forum", { "x": -250, "z": -532, "dist": 1800, "az": 200, "tilt": 28 }],
-    ["Downtown Inglewood", { "x": -1285, "z": -910, "dist": 2600, "az": 40, "tilt": 32 }],
-    ["K Line", { "x": -1313, "z": -2230, "dist": 2200, "az": 20, "tilt": 30 }],
-    ["LAX", { "x": -6406, "z": 1320, "dist": 5200, "az": 280, "tilt": 32 }],
-    ["Dockweiler Beach", { "x": -8670, "z": 3161, "dist": 3600, "az": 250, "tilt": 28 }]
+    [
+      "SoFi Stadium",
+      {
+        "x": 19,
+        "z": 6,
+        "dist": 2200,
+        "az": 20,
+        "tilt": 32
+      }
+    ],
+    [
+      "Whole city",
+      {
+        "x": -1800,
+        "z": 200,
+        "dist": 22000,
+        "az": 8,
+        "tilt": 48
+      }
+    ],
+    [
+      "Hollywood Park",
+      {
+        "x": 65,
+        "z": 277,
+        "dist": 2400,
+        "az": 10,
+        "tilt": 30
+      }
+    ],
+    [
+      "Intuit Dome",
+      {
+        "x": -333,
+        "z": 976,
+        "dist": 1800,
+        "az": 30,
+        "tilt": 28
+      }
+    ],
+    [
+      "Kia Forum",
+      {
+        "x": -250,
+        "z": -532,
+        "dist": 1800,
+        "az": 200,
+        "tilt": 28
+      }
+    ],
+    [
+      "Downtown Inglewood",
+      {
+        "x": -1285,
+        "z": -910,
+        "dist": 2600,
+        "az": 40,
+        "tilt": 32
+      }
+    ],
+    [
+      "K Line",
+      {
+        "x": -1313,
+        "z": -2230,
+        "dist": 2200,
+        "az": 20,
+        "tilt": 30
+      }
+    ],
+    [
+      "LAX",
+      {
+        "x": -6406,
+        "z": 1320,
+        "dist": 5200,
+        "az": 280,
+        "tilt": 32
+      }
+    ],
+    [
+      "Dockweiler Beach",
+      {
+        "x": -8670,
+        "z": 3161,
+        "dist": 3600,
+        "az": 250,
+        "tilt": 28
+      }
+    ]
   ],
   "labels": {
     "water": [
-      ["Santa Monica Bay", -9800, 1800, 28],
-      ["Dockweiler Beach", -8670, 3161, 16]
+      [
+        "Santa Monica Bay",
+        -9800,
+        1800,
+        28
+      ],
+      [
+        "Dockweiler Beach",
+        -8670,
+        3161,
+        16
+      ]
     ]
   },
   "text": {
     "bikeshare": "Metro Bike Share",
-    "layers": { "bikes": "Metro Bike Share docks" },
+    "layers": {
+      "bikes": "Metro Bike Share docks"
+    },
     "picture": "Inglewood, SoFi Stadium, LAX and Santa Monica Bay as a 3D miniature",
     "searchHint": "Try “SoFi Stadium”, “LAX”, “Forum” or “Dockweiler”.",
     "more": [
@@ -85,11 +274,37 @@
     "buildingRest": "Footprint: OpenStreetMap and Overture. Height from mapped values or estimated from the kind of building",
     "form": "City form is open map and elevation data; colors, windows and trees are stylized.",
     "credits": [
-      "City form: ", ["OpenStreetMap contributors", "https://www.openstreetmap.org/copyright"],
-      ", Overture Maps Foundation, USGS 3DEP. Transit: Culver CityBus, LA Metro. Aircraft: ", ["adsb.fi", "https://adsb.fi/"], " and ",
-      ["adsb.lol", "https://adsb.lol/"], " (ODbL). Weather and water: NOAA, NWS, USGS, ", ["Open-Meteo", "https://open-meteo.com/"],
+      "City form: ",
+      [
+        "OpenStreetMap contributors",
+        "https://www.openstreetmap.org/copyright"
+      ],
+      ", Overture Maps Foundation, USGS 3DEP. Transit: Culver CityBus, LA Metro. Aircraft: ",
+      [
+        "adsb.fi",
+        "https://adsb.fi/"
+      ],
+      " and ",
+      [
+        "adsb.lol",
+        "https://adsb.lol/"
+      ],
+      " (ODbL). Weather and water: NOAA, NWS, USGS, ",
+      [
+        "Open-Meteo",
+        "https://open-meteo.com/"
+      ],
       " (CC BY 4.0), Iowa Environmental Mesonet, EPA AirNow. Bikes: Metro Bike Share. Roads: Caltrans Lane Closure System. Science: ",
-      ["iNaturalist", "https://www.inaturalist.org/"], ", CelesTrak, NASA FIRMS, Safecast, NOAA SWPC, ", ["Nager.Date", "https://date.nager.at/"], ". "
+      [
+        "iNaturalist",
+        "https://www.inaturalist.org/"
+      ],
+      ", CelesTrak, NASA FIRMS, Safecast, NOAA SWPC, ",
+      [
+        "Nager.Date",
+        "https://date.nager.at/"
+      ],
+      ". "
     ],
     "standing": "An independent experiment. Not affiliated with or endorsed by the City of Inglewood, LA Metro, the NFL or any data provider. Not for navigation, safety or travel decisions."
   },
