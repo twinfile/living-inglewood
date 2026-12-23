@@ -12,7 +12,7 @@ place:
   units: us
   seasons: evergreen
   center: { lat: 33.9535, lon: -118.3392 }
-  bounds: { south: 33.89, west: -118.51, north: 34.02, east: -118.28 }
+  bounds: { south: 33.87, west: -118.51, north: 34.04, east: -118.235 }
   sea: [33.9, -118.5, 34.02, -118.4]
   air: { lat: 33.94, lon: -118.41, nm: 40 }
   airport:
