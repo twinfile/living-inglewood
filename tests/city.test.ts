@@ -118,12 +118,31 @@ describe('geometry', () => {
   it('gives every switchable event a layer', () => { expect(layerOfEvent({ kind: 'sports', source: 'x' } as any)?.id).toBe('sports'); expect(new Set(LAYERS.map((l) => l.id)).size).toBe(LAYERS.length); });
 });
 
+describe('city frame', () => {
+  it.skipIf(CITY.id !== 'inglewood')('covers SoFi, LAX and Dockweiler Beach on the Pacific', () => {
+    const { south, west, north, east } = CITY.bounds;
+    const inside = (lat: number, lon: number) => lat >= south && lat <= north && lon >= west && lon <= east;
+    expect(inside(33.95345, -118.33899)).toBe(true);
+    expect(inside(33.94217, -118.42136)).toBe(true);
+    expect(inside(33.93926, -118.4564)).toBe(true);
+  });
+});
+
 const city = tilesDir();
 // only when tiles are installed, and only if they are this city's
 describe.skipIf(!existsSync(city + '/meta.json') || tilesCity() !== CITY.id)('baked city', () => {
   const meta = existsSync(city + '/meta.json') ? JSON.parse(readFileSync(city + '/meta.json', 'utf8')) : null;
   it('lists only tiles that exist', () => { for (const k of ['g', 'b', 'm', 't', 'f', 'l']) { const have = new Set(readdirSync(`${city}/${k}`)); expect(meta.tiles[k].filter(([x, y]: number[]) => !have.has(`${x}_${y}.bin.gz`))).toEqual([]); } });
   it('decodes tiles into geometry inside their own bounds', () => { const z = gunzipSync(readFileSync(city + '/b/0_0.bin.gz')), { s } = decodeTile(z.buffer.slice(z.byteOffset, z.byteOffset + z.byteLength) as ArrayBuffer); let far = 0; for (let i = 0; i < s.p.length; i += 4) far = Math.max(far, Math.abs(s.p[i] / 16)); expect(far).toBeGreaterThan(450); expect(far).toBeLessThan(1200); expect(Math.max(...Array.from(s.i.subarray(0, 3000) as Uint16Array))).toBeLessThan(s.p.length / 4); });
+  it.skipIf(CITY.id !== 'inglewood')('bakes buildings on the stadium tiles', () => {
+    const have = new Set(meta.tiles.b.map(([x, y]: number[]) => `${x}_${y}`));
+    expect(['0_-1', '-1_-2', '-1_0', '-1_-1', '-6_-2'].filter((k) => !have.has(k))).toEqual([]);
+    const names = (tile: string) => { const z = gunzipSync(readFileSync(`${city}/b/${tile}.bin.gz`)); return decodeTile(z.buffer.slice(z.byteOffset, z.byteOffset + z.byteLength) as ArrayBuffer).head.names as string[]; };
+    expect(names('0_-1')).toEqual(expect.arrayContaining(['SoFi Stadium']));
+    expect(names('-1_-2')).toEqual(expect.arrayContaining(['Intuit Dome']));
+    expect(names('-1_0')).toEqual(expect.arrayContaining(['Kia Forum']));
+    expect(names('-6_-2')).toEqual(expect.arrayContaining(['Theme Building']));
+  });
 });
 
 describe('renderer portability', () => {
